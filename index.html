@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elysium Super App</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cloudflare.com" />
+</head>
+<body>
+
+  <!-- MANDATORY ACCOUNT CREATION GATE (FIRST SCREEN) -->
+  <section id="auth-gate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="badge-yellow"><i class="fa-solid fa-bolt"></i> Step 1 of 1: Mandatory Account Setup</span>
+        <h1>ELYSIUM <span>SUPER APP</span></h1>
+        <p>Create your account to unlock Social, Reels, Moments, Dating, Chat & Car Rentals.</p>
+      </div>
+
+      <form id="register-form" class="auth-form">
+        <div class="input-group">
+          <label for="reg-name">Full Name / Display Name *</label>
+          <input type="text" id="reg-name" placeholder="e.g., Alex Kato" required />
+        </div>
+
+        <div class="input-group">
+          <label for="reg-email">Email or Phone Number *</label>
+          <input type="text" id="reg-email" placeholder="alex@elysium.app or +256..." required />
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label for="reg-dob">Date of Birth (18+) *</label>
+            <input type="date" id="reg-dob" required />
+          </div>
+          <div class="input-group">
+            <label for="reg-city">City / Location *</label>
+            <input type="text" id="reg-city" placeholder="Kampala" required />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="reg-password">Create Password *</label>
+          <input type="password" id="reg-password" placeholder="Minimum 6 characters" minlength="6" required />
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="reg-terms" required />
+          <label for="reg-terms">I agree to Elysium Safety Rules & Community Guidelines.</label>
+        </div>
+
+        <p id="auth-error" class="error-msg"></p>
+
+        <button type="submit" class="btn-primary-gradient">
+          Create Account & Enter Elysium <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN SUPER APP SHELL (LOCKED UNTIL ACCOUNT CREATED) -->
+  <div id="app-shell" class="app-shell hidden">
+
+    <!-- TOP NAVIGATION BAR (ELECTRIC BLUE) -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-logo">
+          <span class="logo-dot">E</span> ELYSIUM
+        </div>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search people, reels, dates, or cars..." />
+        </div>
+      </div>
+
+      <nav class="topbar-tabs">
+        <button class="nav-tab active" data-target="facebook-view">
+          <i class="fa-solid fa-house"></i><span>Feed</span>
+        </button>
+        <button class="nav-tab" data-target="tiktok-view">
+          <i class="fa-solid fa-clapperboard"></i><span>Reels</span>
+        </button>
+        <button class="nav-tab" data-target="instagram-view">
+          <i class="fa-solid fa-camera-retro"></i><span>Moments</span>
+        </button>
+        <button class="nav-tab" data-target="tinder-view">
+          <i class="fa-solid fa-fire"></i><span>Dating</span>
+        </button>
+        <button class="nav-tab" data-target="whatsapp-view">
+          <i class="fa-brands fa-whatsapp"></i><span>Chat</span>
+          <em class="notif-badge">3</em>
+        </button>
+        <button class="nav-tab" data-target="car-view">
+          <i class="fa-solid fa-car"></i><span>Rentals</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="user-pill">
+          <div class="avatar-circle" id="user-avatar">A</div>
+          <span id="user-display-name">User</span>
+          <i class="fa-solid fa-circle-check verified-yellow" title="Verified Account"></i>
+        </div>
+        <button id="logout-btn" class="btn-logout" title="Log Out">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="main-workspace">
+
+      <!-- 1. FACEBOOK-STYLE HOME FEED -->
+      <section id="facebook-view" class="module-view active">
+        <div class="fb-layout">
+          <aside class="fb-sidebar-left">
+            <div class="card profile-summary">
+              <div class="avatar-lg" id="fb-avatar">A</div>
+              <h3 id="fb-profile-name">Member</h3>
+              <p id="fb-profile-city"><i class="fa-solid fa-location-dot"></i> Kampala</p>
+              <span class="badge-yellow">Elysium Verified</span>
+            </div>
+            <div class="card quick-menu">
+              <button onclick="switchTab('tinder-view')"><i class="fa-solid fa-heart text-red"></i> Elysium Dating</button>
+              <button onclick="switchTab('car-view')"><i class="fa-solid fa-car text-orange"></i> Book a Car</button>
+              <button onclick="switchTab('tiktok-view')"><i class="fa-solid fa-video text-blue"></i> Watch Reels</button>
+              <button onclick="switchTab('whatsapp-view')"><i class="fa-solid fa-comments text-yellow"></i> Messages</button>
+            </div>
+          </aside>
+
+          <div class="fb-feed-center">
+            <div class="card create-post-box">
+              <textarea id="new-post-text" rows="2" placeholder="What's on your mind? Share an update, vibe, or trip..."></textarea>
+              <div class="post-actions-bar">
+                <span class="tag-pill blue"><i class="fa-solid fa-image"></i> Photo</span>
+                <span class="tag-pill orange"><i class="fa-solid fa-location-dot"></i> Check-in</span>
+                <button id="publish-post-btn" class="btn-orange">Post Update</button>
+              </div>
+            </div>
+            <div id="fb-posts-container"></div>
+          </div>
+
+          <aside class="fb-sidebar-right">
+            <div class="card">
+              <h4><i class="fa-solid fa-bolt text-yellow"></i> Active Now</h4>
+              <ul class="online-list">
+                <li><span class="dot-green"></span> Sarah N. • 2 km away</li>
+                <li><span class="dot-green"></span> David M. • Online</li>
+                <li><span class="dot-green"></span> Chloe K. • Free Tonight</li>
+                <li><span class="dot-green"></span> Brian T. • Online</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2. TIKTOK-STYLE VERTICAL REELS -->
+      <section id="tiktok-view" class="module-view">
+        <div class="reels-wrapper">
+          <div id="reel-card" class="reel-container">
+            <div class="reel-overlay-top">
+              <span class="badge-yellow">For You</span>
+              <span>Elysium Reels</span>
+            </div>
+            <div class="reel-visual" id="reel-visual">
+              <i class="fa-solid fa-music reel-icon-float"></i>
+              <h2 id="reel-title">Sunset Drive in Kampala</h2>
+              <p id="reel-caption">Testing the new Elysium SUV rental along Lake Victoria! #ElysiumLife #Travel</p>
+            </div>
+            <div class="reel-side-actions">
+              <button id="reel-like-btn"><i class="fa-solid fa-heart"></i><span id="reel-likes">1.4K</span></button>
+              <button onclick="alert('Comments drawer opened!')"><i class="fa-solid fa-comment-dots"></i><span>238</span></button>
+              <button onclick="switchTab('car-view')"><i class="fa-solid fa-car"></i><span>Rent</span></button>
+              <button id="next-reel-btn" class="btn-next-reel"><i class="fa-solid fa-arrow-down"></i><span>Next</span></button>
+            </div>
+            <div class="reel-bottom-info">
+              <strong id="reel-author">@amina_travels</strong>
+              <p id="reel-audio"><i class="fa-solid fa-compact-disc"></i> Original Sound - Elysium Beats</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. INSTAGRAM-STYLE MOMENTS & STORIES -->
+      <section id="instagram-view" class="module-view">
+        <div class="ig-container">
+          <div class="stories-bar card">
+            <div class="story-item">
+              <div class="story-ring"><div class="story-avatar">+</div></div>
+              <span>Your Story</span>
+            </div>
+            <div class="story-item">
+              <div class="story-ring"><div class="story-avatar">SN</div></div>
+              <span>sarah_n</span>
+            </div>
+            <div class="story-item">
+              <div class="story-ring"><div class="story-avatar">DM</div></div>
+              <span>david_m</span>
+            </div>
+            <div class="story-item">
+              <div class="story-ring"><div class="story-avatar">CK</div></div>
+              <span>chloe_k</span>
+            </div>
+            <div class="story-item">
+              <div class="story-ring"><div class="story-avatar">BT</div></div>
+              <span>brian_t</span>
+            </div>
+          </div>
+
+          <div class="ig-grid">
+            <div class="ig-card card">
+              <div class="ig-header"><strong>@sarah_n</strong> <span class="badge-yellow">Verified</span></div>
+              <div class="ig-photo bg-grad-1"><i class="fa-solid fa-mug-hot"></i> Weekend Coffee Vibes</div>
+              <div class="ig-footer">
+                <button class="heart-toggle" onclick="toggleHeart(this)"><i class="fa-regular fa-heart"></i> Like</button>
+                <span>Liked by <strong>david_m</strong> and 94 others</span>
+              </div>
+            </div>
+            <div class="ig-card card">
+              <div class="ig-header"><strong>@elysium_motors</strong> <span class="badge-yellow">Official</span></div>
